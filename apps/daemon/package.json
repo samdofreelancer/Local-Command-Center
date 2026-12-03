@@ -1,0 +1,25 @@
+{
+  "name": "@command-center/daemon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local daemon: SQLite event store, task service, session coordinator, Fastify API and SSE hub.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint src test"
+  },
+  "dependencies": {
+    "@command-center/adapters": "workspace:*",
+    "@command-center/domain": "workspace:*",
+    "fastify": "^5.0.0",
+    "sql.js": "^1.8.0",
+    "zod": "^3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  }
+}
