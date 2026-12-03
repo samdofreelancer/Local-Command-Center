@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Command Center — Task Flow</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#131b32; --line:#283653; --text:#eef4ff; --muted:#9ba9c4; --cyan:#57d5ff; --violet:#9d7cff; --amber:#ffbd4a; --green:#58d68d; --red:#ff718c; }
+    * { box-sizing:border-box } body { margin:0; background:radial-gradient(circle at 20% -10%,#253a68 0,transparent 32%),var(--bg); color:var(--text); font:14px Inter,ui-sans-serif,system-ui,sans-serif; min-height:100vh }
+    .top { height:66px; padding:0 28px; display:flex; align-items:center; gap:22px; border-bottom:1px solid var(--line); background:rgba(11,16,32,.78); backdrop-filter:blur(16px) }
+    .brand { font-weight:750; letter-spacing:-.4px; font-size:17px }.brand i{color:var(--cyan);font-style:normal}.workspace{color:var(--muted);border-left:1px solid var(--line);padding-left:22px}.spacer{flex:1}.inbox{position:relative;background:#1a2645;border:1px solid #35476d;color:var(--text);padding:9px 13px;border-radius:9px}.badge{position:absolute;top:-7px;right:-6px;background:var(--red);border:2px solid var(--bg);font-size:10px;border-radius:99px;padding:2px 5px}
+    main { padding:26px 28px 34px }.heading{display:flex;align-items:end;gap:15px;margin-bottom:23px} h1{margin:0;font-size:24px;letter-spacing:-.7px}.heading p{margin:0;color:var(--muted)}.new{margin-left:auto;background:var(--cyan);color:#061322;border:0;padding:10px 14px;border-radius:8px;font-weight:750}
+    .board { display:grid; grid-template-columns:repeat(4,minmax(220px,1fr)); gap:15px; overflow:auto }.lane { min-height:650px; background:rgba(19,27,50,.78); border:1px solid var(--line); border-radius:13px; padding:13px }.lane-h{display:flex;align-items:center;gap:8px;margin:1px 2px 15px;font-size:12px;font-weight:750;letter-spacing:.6px}.dot{width:8px;height:8px;border-radius:99px}.count{margin-left:auto;color:var(--muted);background:#202c49;padding:2px 7px;border-radius:99px}.open .dot{background:var(--cyan)}.progress .dot{background:var(--violet)}.review .dot{background:var(--amber)}.done .dot{background:var(--green)}
+    .card{background:#18223d;border:1px solid #2b3b5e;border-radius:10px;padding:13px;margin:10px 0;box-shadow:0 9px 20px #060a160e}.card.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #57d5ff48}.meta{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:9px}.tag{padding:3px 6px;border-radius:4px;background:#28385c;color:#cdd9f5}.title{font-weight:670;line-height:1.35;margin-bottom:11px}.bottom{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.avatar{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:9px;color:#111b32;background:#87d7ee;margin-left:auto}.session{border-top:1px solid #2d3d5c;margin-top:11px;padding-top:10px;color:#b9c9e7;font-size:11px;display:flex;gap:6px;align-items:center}.pulse{width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px #9d7cff20}.waiting{background:#3e2f22;border-color:#7d5c26}.waiting .session{color:#ffcf77}.needs{background:#5b2636;color:#ffbdca}.hint{margin-top:12px;border:1px dashed #435474;color:var(--muted);font-size:12px;padding:11px;border-radius:8px;text-align:center}
+    .note{margin-top:20px;color:var(--muted);display:flex;gap:10px;align-items:center}.key{width:9px;height:9px;border-radius:50%;background:var(--violet)}
+    @media(max-width:900px){.board{grid-template-columns:repeat(4,250px)}main{padding:20px}.workspace{display:none}}
+  </style>
+</head>
+<body>
+  <nav class="top"><div class="brand"><i>◈</i> Command Center</div><div class="workspace">Personal workspace · Local only</div><div class="spacer"></div><button class="inbox">Inbox <span class="badge">2</span></button><div class="avatar" style="margin-left:0;background:#b69df3">AN</div></nav>
+  <main>
+    <div class="heading"><div><h1>All tasks</h1><p>Điều phối session AI từ một nơi.</p></div><button class="new">+ New task</button></div>
+    <section class="board">
+      <div class="lane open"><div class="lane-h"><span class="dot"></span> OPEN <span class="count">2</span></div>
+        <article class="card"><div class="meta"><span class="tag">OpenCode</span><span>·</span><span>Today</span></div><div class="title">Thiết kế API cho task adapters</div><div class="bottom">Chưa có session <div class="avatar">AN</div></div></article>
+        <article class="card"><div class="meta"><span class="tag">Manual</span><span>·</span><span>Dec 5</span></div><div class="title">Rà soát danh sách integrations</div><div class="bottom">Chưa có session <div class="avatar" style="background:#f2c989">ML</div></div></article>
+        <div class="hint">Bấm “Start session” để tự chuyển sang In progress</div>
+      </div>
+      <div class="lane progress"><div class="lane-h"><span class="dot"></span> IN PROGRESS <span class="count">3</span></div>
+        <article class="card selected"><div class="meta"><span class="tag">OpenCode</span><span>·</span><span>#oc-824</span></div><div class="title">Xây dựng local task registry</div><div class="bottom">Session đang chạy <div class="avatar">AN</div></div><div class="session"><span class="pulse"></span> Implementing SQLite event store…</div></article>
+        <article class="card waiting"><div class="meta"><span class="tag needs">Decision needed</span><span>·</span><span>#oc-821</span></div><div class="title">Chọn format cho adapter protocol</div><div class="bottom">Task vẫn đang thực hiện <div class="avatar" style="background:#f2c989">ML</div></div><div class="session">▣ Đang chờ quyết định trong Inbox</div></article>
+        <article class="card"><div class="meta"><span class="tag">Claude</span><span>·</span><span>#cl-102</span></div><div class="title">Nghiên cứu mapping session state</div><div class="bottom">Session đang chạy <div class="avatar" style="background:#b69df3">AN</div></div><div class="session"><span class="pulse"></span> Analyzing events…</div></article>
+      </div>
+      <div class="lane review"><div class="lane-h"><span class="dot"></span> REVIEW <span class="count">2</span></div>
+        <article class="card"><div class="meta"><span class="tag">OpenCode</span><span>·</span><span>Just now</span></div><div class="title">UI session timeline &amp; activity log</div><div class="bottom">Session đã hoàn tất <div class="avatar">AN</div></div><div class="session">✓ Awaiting your review</div></article>
+        <article class="card"><div class="meta"><span class="tag">Manual</span><span>·</span><span>Yesterday</span></div><div class="title">Chuẩn hóa trạng thái task</div><div class="bottom">Ready to review <div class="avatar" style="background:#f2c989">ML</div></div></article>
+        <div class="hint">Chat follow-up sẽ tự đưa task về In progress</div>
+      </div>
+      <div class="lane done"><div class="lane-h"><span class="dot"></span> DONE <span class="count">2</span></div>
+        <article class="card"><div class="meta"><span class="tag">OpenCode</span><span>·</span><span>Dec 2</span></div><div class="title">Khởi tạo project shell</div><div class="bottom">Marked done by AN <div class="avatar">AN</div></div></article>
+        <article class="card"><div class="meta"><span class="tag">Manual</span><span>·</span><span>Dec 1</span></div><div class="title">Gom yêu cầu workflow</div><div class="bottom">Marked done by AN <div class="avatar">AN</div></div></article>
+      </div>
+    </section>
+    <div class="note"><span class="key"></span> Tự động di chuyển theo session; kéo-thả luôn có thể ghi đè khi bạn cần.</div>
+  </main>
+</body>
+</html>
