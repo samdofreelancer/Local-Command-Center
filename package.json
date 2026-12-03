@@ -1,0 +1,21 @@
+{
+  "name": "@command-center/monorepo",
+  "private": true,
+  "description": "Local Task Command Center — local-only Kanban app for managing CLI sessions",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm --filter @command-center/daemon dev & pnpm --filter @command-center/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "publishConfig": {
+    "access": "private"
+  }
+}

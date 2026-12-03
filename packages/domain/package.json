@@ -1,0 +1,19 @@
+{
+  "name": "@command-center/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Provider-neutral domain types, state reducer, and event factory for the Local Task Command Center.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "lint": "eslint src test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  }
+}
