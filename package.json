@@ -1,0 +1,15 @@
+{
+  "name": "task-command-center",
+  "private": true,
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
