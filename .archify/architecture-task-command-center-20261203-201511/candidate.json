@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Local Task Command Center",
+    "subtitle": "Local-first daemon with pluggable CLI adapters",
+    "locale": "en",
+    "output": ".archify/architecture-task-command-center-20261203-201511/task-command-center.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "Reviews, answers, moves tasks", "pos": [40, 255], "size": [128, 62] },
+    { "id": "ui", "type": "frontend", "label": "Browser UI", "sublabel": "Kanban · Inbox · Timeline", "pos": [250, 255], "size": [150, 62] },
+    { "id": "api", "type": "backend", "label": "Local daemon", "sublabel": "REST · SSE · Task service", "pos": [500, 255], "size": [154, 62] },
+    { "id": "store", "type": "database", "label": "SQLite event store", "sublabel": "Tasks · sessions · inbox", "pos": [500, 105], "size": [154, 62] },
+    { "id": "adapter", "type": "backend", "label": "Adapter host", "sublabel": "Normalizes provider events", "pos": [750, 255], "size": [158, 62] },
+    { "id": "opencode", "type": "external", "label": "OpenCode CLI", "sublabel": "First local provider", "pos": [1010, 180], "size": [145, 62] },
+    { "id": "future", "type": "external", "label": "Codex / Claude", "sublabel": "Future adapters", "pos": [1010, 350], "size": [145, 62] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "User machine · loopback only", "wraps": ["ui", "api", "store", "adapter"], "pad": 26 }
+  ],
+  "connections": [
+    { "id": "user-ui", "from": "user", "to": "ui", "label": "views and acts", "variant": "emphasis" },
+    { "id": "ui-api", "from": "ui", "to": "api", "label": "REST + SSE", "variant": "emphasis" },
+    { "id": "api-store", "from": "api", "to": "store", "label": "transactional events", "fromSide": "top", "toSide": "bottom" },
+    { "id": "api-adapter", "from": "api", "to": "adapter", "label": "start / answer / reconcile" },
+    { "id": "adapter-opencode", "from": "adapter", "to": "opencode", "label": "local subprocess + events" },
+    { "id": "adapter-future", "from": "adapter", "to": "future", "label": "provider contract", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "State ownership", "items": ["Daemon owns state transitions", "SQLite is the local source of truth", "UI rebuilds from API state"] },
+    { "dot": "amber", "title": "Inbox rule", "items": ["Permission/decision stays In progress", "User response resumes the matching session"] },
+    { "dot": "emerald", "title": "Extensibility", "items": ["Each CLI is an adapter", "Adapters emit facts, not Kanban decisions"] }
+  ]
+}
